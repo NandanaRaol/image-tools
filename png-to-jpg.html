@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>PNG to JPG</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<header>
+<h1>Image Tools</h1>
+</header>
+
+<div class="container">
+
+<div class="tool-box">
+
+<h2>PNG to JPG Converter</h2>
+
+<input type="file" id="upload">
+
+<br><br>
+
+<button onclick="convert()">Convert</button>
+
+<canvas id="canvas"></canvas>
+
+</div>
+
+</div>
+
+<script>
+
+function convert(){
+
+let file=document.getElementById("upload").files[0]
+
+if(!file){
+alert("Upload image first")
+return
+}
+
+let img=new Image()
+
+img.onload=function(){
+
+let canvas=document.getElementById("canvas")
+let ctx=canvas.getContext("2d")
+
+canvas.width=img.width
+canvas.height=img.height
+
+ctx.fillStyle="#fff"
+ctx.fillRect(0,0,canvas.width,canvas.height)
+
+ctx.drawImage(img,0,0)
+
+let link=document.createElement("a")
+
+link.download="converted.jpg"
+
+link.href=canvas.toDataURL("image/jpeg",0.9)
+
+link.click()
+
+}
+
+img.src=URL.createObjectURL(file)
+
+}
+
+</script>
+
+</body>
+</html>

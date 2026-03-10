@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Crop Image</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css">
+
+</head>
+
+<body>
+
+<header>
+<h1>Image Tools</h1>
+</header>
+
+<div class="container">
+
+<div class="tool-box">
+
+<h2>Crop Image</h2>
+
+<input type="file" id="upload">
+
+<br><br>
+
+<img id="image" style="max-width:100%;">
+
+<br><br>
+
+<button onclick="download()">Download</button>
+
+</div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.js"></script>
+
+<script>
+
+let cropper
+
+document.getElementById("upload").onchange=function(e){
+
+let img=document.getElementById("image")
+
+img.src=URL.createObjectURL(e.target.files[0])
+
+img.onload=function(){
+
+if(cropper) cropper.destroy()
+
+cropper=new Cropper(img)
+
+}
+
+}
+
+function download(){
+
+let canvas=cropper.getCroppedCanvas()
+
+let link=document.createElement("a")
+
+link.download="cropped.png"
+
+link.href=canvas.toDataURL()
+
+link.click()
+
+}
+
+</script>
+
+</body>
+</html>

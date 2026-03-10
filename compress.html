@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Compress Image</title>
+<link rel="stylesheet" href="css/style.css">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/compressorjs/1.2.1/compressor.min.js"></script>
+</head>
+
+<body>
+
+<header>
+<h1>Image Tools</h1>
+</header>
+
+<nav>
+<a href="index.html">Home</a>
+</nav>
+
+<div class="container">
+<div class="tool-box">
+
+<h2>Compress Image</h2>
+
+<input type="file" id="upload">
+
+<br><br>
+
+<label>Compression Quality (1-100)</label>
+
+<input type="number" id="quality" value="70">
+
+<br><br>
+
+<button onclick="compress()">Compress</button>
+
+</div>
+</div>
+
+<script>
+
+function compress(){
+
+let file=document.getElementById("upload").files[0]
+
+let quality=document.getElementById("quality").value/100
+
+new Compressor(file,{
+
+quality:quality,
+
+success(result){
+
+let link=document.createElement("a")
+
+link.href=URL.createObjectURL(result)
+
+link.download="compressed.jpg"
+
+link.click()
+
+}
+
+})
+
+}
+
+</script>
+
+</body>
+</html>

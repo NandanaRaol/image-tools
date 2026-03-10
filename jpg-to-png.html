@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>JPG to PNG</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+<div class="container">
+<div class="tool-box">
+
+<h2>JPG to PNG</h2>
+
+<input type="file" id="upload">
+
+<button onclick="convert()">Convert</button>
+
+<canvas id="canvas"></canvas>
+
+</div>
+</div>
+
+<script>
+
+function convert(){
+
+let file=document.getElementById("upload").files[0]
+
+let img=new Image()
+
+img.onload=function(){
+
+let canvas=document.getElementById("canvas")
+
+let ctx=canvas.getContext("2d")
+
+canvas.width=img.width
+canvas.height=img.height
+
+ctx.drawImage(img,0,0)
+
+let link=document.createElement("a")
+
+link.download="converted.png"
+
+link.href=canvas.toDataURL("image/png")
+
+link.click()
+
+}
+
+img.src=URL.createObjectURL(file)
+
+}
+
+</script>
+
+</body>
+</html>

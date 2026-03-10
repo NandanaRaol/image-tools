@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Resize Image</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+<header>
+<h1>Image Tools</h1>
+</header>
+
+<nav>
+
+<a href="index.html">Home</a>
+<a href="resize.html">Resize</a>
+<a href="compress.html">Compress</a>
+<a href="crop.html">Crop</a>
+<a href="rotate.html">Rotate</a>
+
+</nav>
+
+<div class="container">
+
+<div class="tool-box">
+
+<h2>Resize Image</h2>
+
+<div class="upload">
+
+<input type="file" id="upload">
+
+</div>
+
+<input type="number" id="width" placeholder="Width">
+
+<input type="number" id="height" placeholder="Height">
+
+<br><br>
+
+<button onclick="resizeImage()">Resize</button>
+
+<canvas id="canvas"></canvas>
+
+<br><br>
+
+<button onclick="download()">Download</button>
+
+</div>
+
+</div>
+
+<script>
+
+let uploadedImage = new Image()
+
+document.getElementById("upload").addEventListener("change",function(e){
+
+let file = e.target.files[0]
+
+uploadedImage.src = URL.createObjectURL(file)
+
+})
+
+function resizeImage(){
+
+let canvas=document.getElementById("canvas")
+let ctx=canvas.getContext("2d")
+
+let width=document.getElementById("width").value
+let height=document.getElementById("height").value
+
+canvas.width=width
+canvas.height=height
+
+ctx.drawImage(uploadedImage,0,0,width,height)
+
+}
+
+function download(){
+
+let canvas=document.getElementById("canvas")
+
+let link=document.createElement("a")
+
+link.download="resized.png"
+
+link.href=canvas.toDataURL()
+
+link.click()
+
+}
+
+</script>
+
+</body>
+
+</html>

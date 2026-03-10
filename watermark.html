@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Add Watermark</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+<header>
+<h1>Image Tools</h1>
+</header>
+
+<div class="container">
+
+<div class="tool-box">
+
+<h2>Add Watermark</h2>
+
+<input type="file" id="upload">
+
+<br><br>
+
+<input type="text" id="text" placeholder="Enter watermark text">
+
+<br><br>
+
+<button onclick="watermark()">Apply Watermark</button>
+
+<canvas id="canvas"></canvas>
+
+<br><br>
+
+<button onclick="download()">Download</button>
+
+</div>
+
+</div>
+
+<script>
+
+let img=new Image()
+
+document.getElementById("upload").onchange=function(e){
+
+img.src=URL.createObjectURL(e.target.files[0])
+
+}
+
+function watermark(){
+
+let canvas=document.getElementById("canvas")
+let ctx=canvas.getContext("2d")
+
+img.onload=function(){
+
+canvas.width=img.width
+canvas.height=img.height
+
+ctx.drawImage(img,0,0)
+
+let text=document.getElementById("text").value
+
+ctx.font="40px Arial"
+
+ctx.fillStyle="rgba(255,255,255,0.6)"
+
+ctx.fillText(text,50,50)
+
+}
+
+}
+
+function download(){
+
+let canvas=document.getElementById("canvas")
+
+let link=document.createElement("a")
+
+link.download="watermarked.png"
+
+link.href=canvas.toDataURL()
+
+link.click()
+
+}
+
+</script>
+
+</body>
+</html>

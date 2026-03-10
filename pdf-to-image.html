@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>PDF to Image</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.10.377/pdf.min.js"></script>
+
+</head>
+
+<body>
+
+<header>
+<h1>Image Tools</h1>
+</header>
+
+<div class="container">
+
+<div class="tool-box">
+
+<h2>PDF to Image</h2>
+
+<input type="file" id="upload">
+
+<canvas id="canvas"></canvas>
+
+</div>
+
+</div>
+
+<script>
+
+document.getElementById("upload").onchange=function(e){
+
+let file=e.target.files[0]
+
+let reader=new FileReader()
+
+reader.onload=function(){
+
+let typedarray=new Uint8Array(this.result)
+
+pdfjsLib.getDocument(typedarray).promise.then(function(pdf){
+
+pdf.getPage(1).then(function(page){
+
+let viewport=page.getViewport({scale:1.5})
+
+let canvas=document.getElementById("canvas")
+
+let ctx=canvas.getContext("2d")
+
+canvas.height=viewport.height
+canvas.width=viewport.width
+
+page.render({
+
+canvasContext:ctx,
+viewport:viewport
+
+})
+
+})
+
+})
+
+}
+
+reader.readAsArrayBuffer(file)
+
+}
+
+</script>
+
+</body>
+</html>
